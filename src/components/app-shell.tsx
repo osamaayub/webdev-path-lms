@@ -25,6 +25,27 @@ const groups: Group[] = [
     ],
   },
   {
+    label: "Practice",
+    icon: "code",
+    items: [
+      { href: "/challenges", label: "Coding challenges", icon: "code" },
+      { href: "/playground", label: "Playground", icon: "terminal" },
+    ],
+  },
+  {
+    label: "Career",
+    icon: "briefcase",
+    items: [
+      { href: "/career", label: "Career hub", icon: "briefcase" },
+      { href: "/career/resume", label: "Resume", icon: "upload" },
+      { href: "/career/personal-branding", label: "Personal branding", icon: "award" },
+      { href: "/career/job-search", label: "Job search", icon: "kanban" },
+      { href: "/career/companies", label: "Companies", icon: "building" },
+      { href: "/career/upwork", label: "Upwork", icon: "rocket" },
+      { href: "/career/interview-prep", label: "Interview prep", icon: "review" },
+    ],
+  },
+  {
     label: "Build & Showcase",
     icon: "rocket",
     items: [
@@ -42,7 +63,7 @@ const groups: Group[] = [
   },
 ];
 
-const isActive = (path: string, href: string) => (href === "/learn" ? path === "/learn" || path.startsWith("/learn/") : path === href || path.startsWith(`${href}/`));
+const isActive = (path: string, href: string) => (href === "/career" ? path === href : href === "/learn" ? path === "/learn" || path.startsWith("/learn/") : path === href || path.startsWith(`${href}/`));
 
 /** Sidebar layout for the learning area. The marketing home page keeps a simple top bar. */
 export function AppShell({ children, footer }: { children: React.ReactNode; footer: React.ReactNode }) {

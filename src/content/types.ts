@@ -81,3 +81,28 @@ export type PracticeBuild = {
   doneWhen: string;
   skills: string[];
 };
+
+export type ChallengeTest = {
+  /** A JavaScript expression run after the learner's code. May use `await`. */
+  call: string;
+  /** The value the expression must equal (deep equality, numbers within 1e-9). */
+  expected: unknown;
+  /** Short description shown instead of the expression. */
+  label?: string;
+};
+
+export type CodeChallenge = {
+  slug: string;
+  title: string;
+  phaseSlug: string;
+  /** The week this challenge practises. */
+  lessonSlug: string;
+  level: Level;
+  minutes: number;
+  skills: string[];
+  prompt: string;
+  starter: string;
+  tests: ChallengeTest[];
+  hints: string[];
+  solution: string;
+};

@@ -5,7 +5,7 @@ import { Icon } from "@/components/icons";
 import { Badge, PageBar } from "@/components/page-parts";
 import { VideoPlayer } from "@/components/video-player";
 import { colorFor } from "@/config/theme";
-import { allLessons, getLesson, lessonId, PASS_MARK, phases, publicQuiz } from "@/content";
+import { allLessons, challengesFor, getLesson, lessonId, PASS_MARK, phases, publicQuiz } from "@/content";
 import { videoFor } from "@/content/videos";
 import { DoneMark } from "@/features/progress/components/lesson-status";
 import { LessonQuiz } from "@/features/quiz/components/lesson-quiz";
@@ -126,7 +126,25 @@ export default async function LessonPage({ params }: PageProps<"/learn/[phase]/[
               </Step>
               <Step n={2} title="Practice">
                 <ol className="list-decimal space-y-1.5 pl-5 text-ink/85">{l.practice.map((i) => <li key={i}>{i}</li>)}</ol>
+                {challengesFor(l.phase.slug, l.slug).length > 0 && (
+                  <div className="mt-5 rounded-2xl border border-rule bg-card-2 p-4">
+                    <h3 className="flex items-center gap-2 font-semibold"><Icon name="code" size={18} className="text-brand" /> Coding challenges for this week</h3>
+                    <p className="mt-1 text-[15px] text-muted">Write the code in your browser. Tests check it instantly.</p>
+                    <ul className="mt-3 flex flex-wrap gap-2">
+                      {challengesFor(l.phase.slug, l.slug).map((ch) => (
+                        <li key={ch.slug}><Link href={`/challenges/${ch.slug}`} className="btn-secondary !py-2 text-[15px]">{ch.title} <Icon name="arrow" size={15} /></Link></li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </Step>
+              {l.phase.slug === "ai-and-careers" && (
+                <Link href="/career" className="flex items-center gap-3 rounded-2xl border border-brand/40 bg-brand-soft p-4 font-semibold hover:border-brand">
+                  <Icon name="briefcase" className="text-brand" />
+                  <span className="flex-1">Career hub: resume, personal branding, job search, companies, Upwork and interview prep</span>
+                  <Icon name="arrow" size={16} />
+                </Link>
+              )}
               <Step n={3} title="Build">
                 <p className="rounded-2xl border border-rule bg-card-2 p-5 text-ink/90">{l.build}</p>
               </Step>

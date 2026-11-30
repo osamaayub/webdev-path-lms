@@ -42,6 +42,9 @@ Most beginners don't fail from lack of material. They fail because there's too m
 - **Learning portal layout:** a top bar, a sidebar with Learn, Build & Showcase and Account groups, a breadcrumb strip on every page, and module rows with progress and a "View module" button.
 - **Lesson player:** video on the left with Back and Next lesson, a "Course modules" panel on the right with a check next to every passed week.
 - **A video for every week:** lessons from the [@osamaayubdev](https://www.youtube.com/@osamaayubdev) channel, plus credited free lessons from Academind, Kevin Powell, Fireship, Web Dev Simplified and Coder Coder for the rest. Loaded from youtube-nocookie only when you press play, with a Fullscreen button. Bunny Stream is supported for self-hosted recordings.
+- **Coding challenges:** 19 JavaScript challenges tied to the weeks they practise, from if/else and FizzBuzz to debounce, a todo reducer, XSS escaping and interview classics. Write code in the browser, press Run and automatic tests check it in a sandboxed iframe. Hints unlock one at a time and the solution unlocks after your first run.
+- **Code playground:** HTML, CSS and JavaScript editors with a live preview, a console, 6 starter templates and a download as index.html. Saved in the browser.
+- **Career hub:** step-by-step guides for an ATS-friendly resume, personal branding (GitHub, LinkedIn, portfolio), a job search system, Upwork freelancing and interview preparation. Each has checklists that save as you tick, copy-ready templates (proposals, referral messages, a profile README) and a 30-question interview bank. Plus a list of job boards, freelance platforms and companies to apply to.
 - **Quizzes page** with your best score per week, **My submissions** with grades and feedback, and a printable **certificate** once all 24 weeks and all 6 projects are done.
 - **Dark and light theme**, dark by default, with no flash on load.
 - **My course:** resume button, overall and per-module progress.
@@ -196,6 +199,9 @@ All content lives in `src/content`:
 - [x] Weekly quizzes graded on the server
 - [x] Graded project reviews with feedback
 - [ ] Email when a project is reviewed
+- [x] In-browser coding challenges and playground
+- [x] Career hub: resume, branding, job search, Upwork, interview prep
+- [ ] Sync solved challenges and career checklists to the account
 - [x] Video lessons embedded from [YouTube](https://www.youtube.com/@osamaayubdev)
 - [x] Certificate when all 24 weeks are passed and all six projects are approved
 - [x] Dark and light theme
