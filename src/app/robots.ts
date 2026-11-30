@@ -2,5 +2,9 @@ import type { MetadataRoute } from "next";
 import { site } from "@/config/site";
 
 export default function robots(): MetadataRoute.Robots {
-  return { rules: { userAgent: "*", allow: "/", disallow: ["/admin", "/api/", "/sign-in"] }, sitemap: `${site.url}/sitemap.xml` };
+  return {
+    rules: { userAgent: "*", allow: "/", disallow: ["/admin", "/api/", "/sign-in", "/submissions", "/certificate"] },
+    sitemap: `${site.url}/sitemap.xml`,
+    host: site.url,
+  };
 }

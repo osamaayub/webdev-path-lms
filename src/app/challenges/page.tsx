@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/config/seo";
 import Link from "next/link";
 import { Icon } from "@/components/icons";
 import { Badge, HeaderCard, PageBar } from "@/components/page-parts";
@@ -6,11 +7,11 @@ import { colorFor } from "@/config/theme";
 import { challenges, challengesFor, getLesson, phases } from "@/content";
 import { SolvedMark, SolvedTotals } from "@/features/code/components/solved-marks";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Coding challenges",
   description: "Write real JavaScript in the browser and get instant feedback from automatic tests. Challenges for every module, from if/else to interview questions.",
-  alternates: { canonical: "/challenges" },
-};
+  path: "/challenges",
+});
 
 export default function ChallengesPage() {
   return (

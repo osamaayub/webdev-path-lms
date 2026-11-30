@@ -5,6 +5,7 @@ import { useState, useTransition } from "react";
 import type { PublicQuizQuestion } from "@/content";
 import { SignInPrompt } from "@/features/auth/components/sign-in-prompt";
 import { submitQuiz } from "@/features/progress/actions";
+import { callAction } from "@/lib/call-action";
 import type { GradedQuiz } from "@/features/progress/model";
 import { refreshLearner, useLearner } from "@/features/progress/store";
 
@@ -30,7 +31,7 @@ export function LessonQuiz({ lessonId, questions, passPercent, color, nextHref, 
     e.preventDefault();
     setError(null);
     start(async () => {
-      const res = await submitQuiz(lessonId, answers.map((a) => a ?? -1));
+      const res = await callAction(() => submitQuiz(lessonId, answers.map((a) => a ?? -1)));
       if (!res.ok) {
         setError(res.error);
         return;

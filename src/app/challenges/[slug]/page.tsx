@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/config/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/icons";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbs } from "@/config/seo";
 import { Badge, HeaderCard, PageBar } from "@/components/page-parts";
 import { challenges, getChallenge, getLesson, getPhase } from "@/content";
 import { ChallengeRunner } from "@/features/code/components/challenge-runner";
@@ -16,7 +19,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/challenges/[slug]">): Promise<Metadata> {
   const ch = getChallenge((await params).slug);
   if (!ch) return {};
-  return { title: `Challenge: ${ch.title}`, description: ch.prompt, alternates: { canonical: `/challenges/${ch.slug}` } };
+  return pageMetadata({ title: `Challenge: ${ch.title}`, description: ch.prompt, path: `/challenges/${ch.slug}`, image: `/og/challenge/${ch.slug}` });
 }
 
 export default async function ChallengePage({ params }: PageProps<"/challenges/[slug]">) {
@@ -30,6 +33,7 @@ export default async function ChallengePage({ params }: PageProps<"/challenges/[
 
   return (
     <div className="mx-auto max-w-5xl">
+      <JsonLd data={breadcrumbs([["Coding challenges", "/challenges"], [ch.title, `/challenges/${ch.slug}`]])} />
       <PageBar trail={[{ href: "/challenges", label: "Coding challenges" }, { label: ch.title }]} badge={<Badge>{ch.level} · about {ch.minutes} min</Badge>} />
       <HeaderCard icon="code" title={ch.title} subtitle={ch.prompt}>
         <ul className="mt-4 flex flex-wrap gap-2">

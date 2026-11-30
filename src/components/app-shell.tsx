@@ -6,6 +6,7 @@ import { useState } from "react";
 import { site } from "@/config/site";
 import { AccountMenu } from "@/features/auth/components/account-menu";
 import { useLearner } from "@/features/progress/store";
+import { ConnectionBanner } from "./connection-banner";
 import { Icon, type IconName } from "./icons";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
@@ -66,7 +67,8 @@ const groups: Group[] = [
 const isActive = (path: string, href: string) => (href === "/career" ? path === href : href === "/learn" ? path === "/learn" || path.startsWith("/learn/") : path === href || path.startsWith(`${href}/`));
 
 /** Sidebar layout for the learning area. The marketing home page keeps a simple top bar. */
-export function AppShell({ children, footer }: { children: React.ReactNode; footer: React.ReactNode }) {
+/** playerPaths: every course player URL. Only real lesson pages get the full-width layout, so a mistyped lesson URL renders the 404 page inside the normal shell on both server and browser. */
+export function AppShell({ children, footer, playerPaths }: { children: React.ReactNode; footer: React.ReactNode; playerPaths: string[] }) {
   const path = usePathname();
   // The drawer remembers which page it was opened on, so navigating closes it.
   const [openOn, setOpenOn] = useState<string | null>(null);
@@ -75,12 +77,17 @@ export function AppShell({ children, footer }: { children: React.ReactNode; foot
 
   // Sign-in and sign-up get a focused, full-screen layout with no sidebar or footer.
   if (path === "/sign-in" || path === "/sign-up") {
-    return <main id="main">{children}</main>;
+    return (
+      <>
+        <ConnectionBanner />
+        <main id="main">{children}</main>
+      </>
+    );
   }
 
   // The course player (a week or one of its lessons) uses the full width: its own course
   // content column replaces the sidebar, which stays available from the menu button.
-  if (/^\/learn\/[^/]+\/[^/]+/.test(path)) {
+  if (playerPaths.includes(path.replace(/\/$/, ""))) {
     return (
       <>
         <TopBar onMenu={() => setOpen((o) => !o)} menuOpen={open} alwaysShowMenu />
@@ -89,6 +96,7 @@ export function AppShell({ children, footer }: { children: React.ReactNode; foot
             <Sidebar path={path} />
           </aside>
         )}
+        <ConnectionBanner />
         <main id="main">{children}</main>
       </>
     );
@@ -98,6 +106,7 @@ export function AppShell({ children, footer }: { children: React.ReactNode; foot
     return (
       <>
         <TopBar onMenu={null} />
+        <ConnectionBanner />
         <main id="main">{children}</main>
         {footer}
       </>
@@ -112,6 +121,7 @@ export function AppShell({ children, footer }: { children: React.ReactNode; foot
           <Sidebar path={path} />
         </aside>
         <div className="min-w-0 flex-1">
+          <ConnectionBanner />
           <main id="main" className="px-4 py-6 sm:px-6 lg:px-8">{children}</main>
           {footer}
         </div>

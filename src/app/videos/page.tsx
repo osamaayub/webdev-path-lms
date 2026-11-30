@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/config/seo";
 import Link from "next/link";
 import { Icon } from "@/components/icons";
 import { Badge, HeaderCard, PageBar } from "@/components/page-parts";
@@ -6,11 +7,11 @@ import { site } from "@/config/site";
 import { allLessons, lessonId } from "@/content";
 import { videoSlug, videos, videosFor } from "@/content/videos";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Video lessons",
-  description: "A video for every week of the WebDev Path course: HTML, CSS, JavaScript, React, Next.js, Node.js, databases and AI.",
-  alternates: { canonical: "/videos" },
-};
+  description: "81 free video lessons, 2 to 5 for every week of the WebDev Path course: HTML, CSS, JavaScript, React, Next.js, Node.js, databases and AI.",
+  path: "/videos",
+});
 
 const weekOf = (v: { lessonId?: string }) => (v.lessonId ? (allLessons.find((l) => lessonId(l) === v.lessonId)?.week ?? 99) : 0);
 

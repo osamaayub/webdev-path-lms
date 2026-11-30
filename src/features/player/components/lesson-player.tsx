@@ -1,5 +1,8 @@
 import Link from "next/link";
 import { Icon } from "@/components/icons";
+import { JsonLd } from "@/components/json-ld";
+import { absoluteUrl, breadcrumbs } from "@/config/seo";
+import { site } from "@/config/site";
 import { VideoPlayer } from "@/components/video-player";
 import { colorFor } from "@/config/theme";
 import { allLessons, getChallenge, lessonId, PASS_MARK, phases, projectFor, publicQuiz, type LessonRef } from "@/content";
@@ -57,8 +60,33 @@ export function LessonPlayer({ lesson: l, step }: { lesson: LessonRef; step: Les
   const weekSteps = stepsFor(l);
   const position = weekSteps.findIndex((s) => s.slug === step.slug) + 1;
 
+  const href = stepHref(l, step);
+  const structured = [
+    breadcrumbs([
+      ["My course", "/learn"],
+      [`Module ${l.phase.number}: ${l.phase.title}`, `/learn/${l.phase.slug}`],
+      [`Week ${l.week}: ${l.title}`, `/learn/${l.phase.slug}/${l.slug}`],
+      ...(step.slug ? [[step.title, href] as [string, string]] : []),
+    ]),
+    {
+      "@context": "https://schema.org",
+      "@type": "LearningResource",
+      name: step.kind === "overview" ? `Week ${l.week}: ${l.title}` : step.title,
+      description: l.summary,
+      url: absoluteUrl(href),
+      learningResourceType: kindLabel[step.kind],
+      educationalLevel: "Beginner",
+      timeRequired: `PT${step.minutes}M`,
+      isAccessibleForFree: true,
+      inLanguage: "en",
+      teaches: l.objectives,
+      isPartOf: { "@type": "Course", name: `${site.name} full-stack course`, url: absoluteUrl("/") },
+    },
+  ];
+
   return (
     <div className="grid min-h-[calc(100vh-4rem)] lg:grid-cols-[340px_minmax(0,1fr)]">
+      <JsonLd data={structured} />
       {/* Course content: a drawer above the lesson on small screens, a sticky column on large ones. */}
       <aside className="border-b border-rule bg-sidebar lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] lg:border-b-0 lg:border-r">
         <details className="group lg:hidden">

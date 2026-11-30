@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { SignInPrompt } from "@/features/auth/components/sign-in-prompt";
 import { submitProject } from "@/features/progress/actions";
+import { callAction } from "@/lib/call-action";
 import { statusLabel, type SubmissionView } from "@/features/progress/model";
 import { refreshLearner, useLearner } from "@/features/progress/store";
 
@@ -36,7 +37,7 @@ export function SubmissionForm({ project, total }: { project: string; total: num
     const input = { repoUrl: String(form.get("repoUrl") ?? "").trim(), liveUrl: String(form.get("liveUrl") ?? "").trim(), notes: String(form.get("notes") ?? "").trim() };
     setMessage(null);
     start(async () => {
-      const res = await submitProject(project, input);
+      const res = await callAction(() => submitProject(project, input));
       if (!res.ok) {
         setErrors(res.fieldErrors ?? {});
         setMessage(res.error);

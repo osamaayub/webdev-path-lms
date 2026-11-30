@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/config/seo";
 import Link from "next/link";
 import { Badge, HeaderCard, PageBar } from "@/components/page-parts";
 import { colorFor } from "@/config/theme";
@@ -6,11 +7,11 @@ import { getPhase, phases, practiceBuilds, practiceFor, projects } from "@/conte
 import { PracticeCard } from "@/features/projects/components/project-guide";
 import { ProjectStatus } from "@/features/projects/components/project-status";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Portfolio projects",
   description: "Six portfolio projects from a landing page to an AI chatbot, each with a step-by-step build plan and hints, plus 12 quick practice builds for hands-on learning.",
-  alternates: { canonical: "/projects" },
-};
+  path: "/projects",
+});
 
 export default function ProjectsPage() {
   return (

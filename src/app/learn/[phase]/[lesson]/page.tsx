@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/config/seo";
 import { notFound } from "next/navigation";
 import { allLessons, getLesson } from "@/content";
 import { stepsFor } from "@/content/steps";
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/learn/[phase]/[le
   const { phase, lesson } = await params;
   const found = getLesson(phase, lesson);
   if (!found) return {};
-  return { title: `Week ${found.lesson.week}: ${found.lesson.title}`, description: found.lesson.summary, alternates: { canonical: `/learn/${phase}/${lesson}` } };
+  return pageMetadata({ title: `Week ${found.lesson.week}: ${found.lesson.title}`, description: found.lesson.summary, path: `/learn/${phase}/${lesson}`, image: `/og/lesson/${phase}/${lesson}` });
 }
 
 /** The week's first lesson (overview), shown in the course player. */

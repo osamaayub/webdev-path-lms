@@ -69,8 +69,10 @@ Most beginners don't fail from lack of material. They fail because there's too m
 - **Auth.js v5** (GitHub, Google) with the Drizzle adapter and signed JWT session cookies.
 - **Server Actions** for every write: authenticate, validate with Zod against the course content, rate-limit, then touch only the caller's rows.
 - **Security:** strict CSP, HSTS, no framing, server-graded quizzes, sandboxed code runner (opaque-origin iframe, no eval), allowlisted admins, open-redirect-safe sign-in, structured logs without secrets. See [SECURITY.md](SECURITY.md).
-- **Tests:** 54 Vitest tests, including server actions against a real Postgres (PGlite) with migrations, every challenge solution run against its tests, and the lesson structure; plus a Playwright end-to-end run of the learner and reviewer flow.
-- **SEO and accessibility:** metadata, sitemap, Open Graph image, real 404s, landmarks, labelled forms, keyboard support, reduced motion.
+- **Tests:** 60 Vitest tests, including server actions against a real Postgres (PGlite) with migrations, every challenge solution run against its tests, and the lesson structure; plus a Playwright end-to-end run of the learner and reviewer flow.
+- **SEO:** every page has its own title, description, canonical URL and Open Graph / Twitter card with a generated share image (one per lesson, challenge and career guide). Structured data: Course, WebSite and FAQPage on the home page, BreadcrumbList on every lesson, module, project, challenge and guide, and LearningResource on each lesson. Sitemap with every public page and video lesson, robots rules that keep account pages and the API out, a web manifest, real 404s and noindex on personal pages.
+- **Error handling:** an error page that keeps the app shell and offers Try again, a last-resort global error screen, a helpful 404, and a safe wrapper for every Server Action call so a lost connection or an old tab shows a clear message instead of crashing. Server Actions log internals and return friendly errors; an offline banner explains why saves pause.
+- **Accessibility:** landmarks, labelled forms, keyboard support, visible focus, reduced motion.
 
 ## Screenshots
 

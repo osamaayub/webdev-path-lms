@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/config/seo";
 import { Badge, HeaderCard, PageBar } from "@/components/page-parts";
 import { Playground } from "@/features/code/components/playground";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Code playground",
   description: "Write HTML, CSS and JavaScript in the browser with a live preview and console. No setup, saved as you type.",
-  alternates: { canonical: "/playground" },
-};
+  path: "/playground",
+});
 
 export default function PlaygroundPage() {
   return (

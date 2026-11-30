@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/config/seo";
 import { Badge, HeaderCard, PageBar } from "@/components/page-parts";
 import { projects } from "@/content";
 import { MySubmissions } from "@/features/account/components/my-submissions";
 
-export const metadata: Metadata = { title: "My submissions", description: "Your project submissions, grades and reviewer feedback.", robots: { index: false } };
+export const metadata: Metadata = pageMetadata({ title: "My submissions", description: "Your project submissions, grades and reviewer feedback.", path: "/submissions", noindex: true });
 
 export default function SubmissionsPage() {
   return (

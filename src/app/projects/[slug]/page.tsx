@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { breadcrumbs, pageMetadata } from "@/config/seo";
+import { JsonLd } from "@/components/json-ld";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge, HeaderCard, PageBar } from "@/components/page-parts";
@@ -19,7 +21,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const project = getProject((await params).slug);
   if (!project) return {};
-  return { title: `Project ${project.number}: ${project.title}`, description: project.brief, alternates: { canonical: `/projects/${project.slug}` } };
+  return pageMetadata({ title: `Project ${project.number}: ${project.title}`, description: project.brief, path: `/projects/${project.slug}` });
 }
 
 export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
@@ -31,6 +33,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
   return (
     <div className="mx-auto max-w-5xl">
+      <JsonLd data={breadcrumbs([["Projects", "/projects"], [`Project ${project.number}: ${project.title}`, `/projects/${project.slug}`]])} />
       <PageBar trail={[{ href: "/projects", label: "Projects" }, { label: `Project ${project.number}` }]} badge={<Badge>{project.level} · about {project.hours} h</Badge>} />
       <HeaderCard icon="kanban" title={project.title} subtitle={project.brief}>
         <ul className="mt-4 flex flex-wrap gap-2">

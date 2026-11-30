@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/config/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/icons";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbs } from "@/config/seo";
 import { Badge, HeaderCard, PageBar } from "@/components/page-parts";
 import { careerGuides, challenges, getCareerGuide, interviewQuestions } from "@/content";
 import { CopyButton } from "@/features/career/components/copy-button";
@@ -18,7 +21,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/career/[slug]">): Promise<Metadata> {
   const g = getCareerGuide((await params).slug);
   if (!g) return {};
-  return { title: g.title, description: g.summary, alternates: { canonical: `/career/${g.slug}` } };
+  return pageMetadata({ title: g.title, description: g.summary, path: `/career/${g.slug}`, type: "article", image: `/og/career/${g.slug}` });
 }
 
 export default async function CareerGuidePage({ params }: PageProps<"/career/[slug]">) {
@@ -31,6 +34,7 @@ export default async function CareerGuidePage({ params }: PageProps<"/career/[sl
 
   return (
     <div className="mx-auto max-w-5xl">
+      <JsonLd data={breadcrumbs([["Career hub", "/career"], [g.title, `/career/${g.slug}`]])} />
       <PageBar trail={[{ href: "/career", label: "Career hub" }, { label: g.title }]} badge={<Badge>{g.steps.length} steps · {g.templates.length} templates</Badge>} />
       <HeaderCard icon={g.icon} title={g.title} subtitle={g.summary}>
         <p className="mt-3 rounded-xl bg-brand-soft px-4 py-2.5 text-[15px]"><span className="font-semibold">You&apos;ll finish with:</span> {g.outcome}</p>
