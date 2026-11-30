@@ -4,7 +4,7 @@ import { VideoPlayer } from "@/components/video-player";
 import { colorFor } from "@/config/theme";
 import { allLessons, getChallenge, lessonId, PASS_MARK, phases, projectFor, publicQuiz, type LessonRef } from "@/content";
 import { stepHref, stepKey, stepsFor, type LessonStep } from "@/content/steps";
-import { videoFor } from "@/content/videos";
+import { videos as allVideos } from "@/content/videos";
 import { ChallengeRunner } from "@/features/code/components/challenge-runner";
 import { LessonQuiz } from "@/features/quiz/components/lesson-quiz";
 import { Curriculum, type CurriculumModule } from "./curriculum";
@@ -134,8 +134,9 @@ function StepBody({ lesson: l, step, color: c, nextHref }: { lesson: LessonRef; 
       );
     }
     case "video": {
-      const video = videoFor(id);
+      const video = allVideos.find((v) => v.id === step.videoId);
       if (!video) return null;
+      const first = step.slug === "video";
       return (
         <>
           <VideoPlayer
@@ -144,10 +145,12 @@ function StepBody({ lesson: l, step, color: c, nextHref }: { lesson: LessonRef; 
             provider={video.provider}
             credit={video.creator ? <>Free lesson by <a href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink hover:underline">{video.creator}</a> on YouTube</> : "WebDev Path video lesson"}
           />
-          <section className="panel p-5">
-            <h2 className="font-bold">Watch for these ideas</h2>
-            <ul className="mt-2 list-disc space-y-1.5 pl-5 text-ink/85">{l.learn.map((i) => <li key={i}>{i}</li>)}</ul>
-          </section>
+          {first && (
+            <section className="panel p-5">
+              <h2 className="font-bold">Watch for these ideas</h2>
+              <ul className="mt-2 list-disc space-y-1.5 pl-5 text-ink/85">{l.learn.map((i) => <li key={i}>{i}</li>)}</ul>
+            </section>
+          )}
         </>
       );
     }

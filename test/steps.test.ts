@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { allLessons, challengesFor } from "@/content";
 import { knownPaths } from "@/content/routes";
 import { stepHref, stepKey, stepsFor } from "@/content/steps";
-import { videoFor } from "@/content/videos";
+import { videosFor } from "@/content/videos";
 
 describe("lesson steps", () => {
   it("start with the overview and end with the quiz", () => {
@@ -17,9 +17,15 @@ describe("lesson steps", () => {
   it("include the week's video and every challenge for that week", () => {
     for (const l of allLessons) {
       const kinds = stepsFor(l).map((s) => s.kind);
-      expect(kinds.includes("video")).toBe(Boolean(videoFor(`${l.phase.slug}/${l.slug}`)));
+      expect(kinds.filter((k) => k === "video")).toHaveLength(videosFor(`${l.phase.slug}/${l.slug}`).length);
       expect(kinds.filter((k) => k === "challenge")).toHaveLength(challengesFor(l.phase.slug, l.slug).length);
     }
+  });
+
+  it("give every week at least two videos, each listed once", () => {
+    for (const l of allLessons) expect(videosFor(`${l.phase.slug}/${l.slug}`).length).toBeGreaterThanOrEqual(2);
+    const ids = allLessons.flatMap((l) => videosFor(`${l.phase.slug}/${l.slug}`).map((v) => v.id));
+    expect(new Set(ids).size).toBe(ids.length);
   });
 
   it("have unique keys and known URLs", () => {
