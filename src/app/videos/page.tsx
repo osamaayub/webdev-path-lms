@@ -4,7 +4,7 @@ import { Icon } from "@/components/icons";
 import { Badge, HeaderCard, PageBar } from "@/components/page-parts";
 import { site } from "@/config/site";
 import { allLessons, lessonId } from "@/content";
-import { videos } from "@/content/videos";
+import { videoSlug, videos, videosFor } from "@/content/videos";
 
 export const metadata: Metadata = {
   title: "Video lessons",
@@ -18,13 +18,13 @@ export default function VideosPage() {
   return (
     <div className="mx-auto max-w-6xl">
       <PageBar trail={[{ href: "/learn", label: "My course" }, { label: "Video lessons" }]} badge={<Badge>{videos.length} videos</Badge>} />
-      <HeaderCard icon="video" title="Video lessons" subtitle="Every week has a video. Lessons from WebDev Path come first, and free lessons from great teachers fill the rest. Each one opens inside its lesson, next to the quiz.">
+      <HeaderCard icon="video" title="Video lessons" subtitle="Every week plays like a short video course: 2 to 5 focused videos, from WebDev Path and from great free teachers, each opening as its own lesson in the course player.">
         <a href={site.youtube} target="_blank" rel="noopener noreferrer" className="btn-secondary mt-4 !py-2 text-[15px]">Subscribe on YouTube <Icon name="external" size={14} /></a>
       </HeaderCard>
       <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {[...videos].sort((a, b) => weekOf(a) - weekOf(b)).map((v) => {
           const lesson = v.lessonId ? allLessons.find((l) => lessonId(l) === v.lessonId) : undefined;
-          const href = lesson ? `/learn/${lesson.phase.slug}/${lesson.slug}` : `https://www.youtube.com/watch?v=${v.id}`;
+          const href = lesson ? `/learn/${lesson.phase.slug}/${lesson.slug}/${videoSlug(videosFor(v.lessonId!).findIndex((x) => x.id === v.id))}` : `https://www.youtube.com/watch?v=${v.id}`;
           const external = !lesson;
           return (
             <li key={v.id}>
