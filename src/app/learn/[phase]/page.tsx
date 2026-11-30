@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { breadcrumbs, pageMetadata } from "@/config/seo";
+import { JsonLd } from "@/components/json-ld";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/icons";
@@ -20,7 +22,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/learn/[phase]">): Promise<Metadata> {
   const phase = getPhase((await params).phase);
   if (!phase) return {};
-  return { title: `Module ${phase.number}: ${phase.title}`, description: `Weeks ${phase.weeks[0]} to ${phase.weeks[1]}. ${phase.outcome}`, alternates: { canonical: `/learn/${phase.slug}` } };
+  return pageMetadata({ title: `Module ${phase.number}: ${phase.title}`, description: `Weeks ${phase.weeks[0]} to ${phase.weeks[1]}. ${phase.outcome}`, path: `/learn/${phase.slug}` });
 }
 
 export default async function PhasePage({ params }: PageProps<"/learn/[phase]">) {
@@ -34,6 +36,7 @@ export default async function PhasePage({ params }: PageProps<"/learn/[phase]">)
 
   return (
     <div className="mx-auto max-w-6xl">
+      <JsonLd data={breadcrumbs([["My course", "/learn"], [`Module ${phase.number}: ${phase.title}`, `/learn/${phase.slug}`]])} />
       <PageBar trail={[{ href: "/learn", label: "My course" }, { label: `Module ${phase.number}` }]} badge={<Badge>Weeks {phase.weeks[0]} to {phase.weeks[1]}</Badge>} />
 
       <HeaderCard title={`Module ${phase.number}: ${phase.title}`} subtitle={phase.outcome}>

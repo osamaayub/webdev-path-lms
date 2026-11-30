@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { Icon, type IconName } from "@/components/icons";
+import { JsonLd } from "@/components/json-ld";
+import { courseJsonLd, websiteJsonLd } from "@/config/json-ld";
 import { colorFor } from "@/config/theme";
 import { site } from "@/config/site";
 import { allLessons, challenges, course, interviewQuestions, phases, projectFor, projects, quizzes } from "@/content";
@@ -41,6 +43,7 @@ export default function Home() {
 
   return (
     <div className="relative overflow-hidden">
+      <JsonLd data={[courseJsonLd, websiteJsonLd, { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }]} />
       {/* Soft glow behind the hero. */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-0 h-[720px]" style={{ background: "radial-gradient(60% 50% at 50% 0%, color-mix(in oklab, var(--brand) 22%, transparent), transparent 70%), radial-gradient(40% 40% at 85% 20%, color-mix(in oklab, var(--brand-2) 18%, transparent), transparent 70%)" }} />
 

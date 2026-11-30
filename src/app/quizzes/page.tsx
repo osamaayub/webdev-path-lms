@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/config/seo";
 import Link from "next/link";
 import { Icon } from "@/components/icons";
 import { Badge, HeaderCard, PageBar } from "@/components/page-parts";
@@ -7,11 +8,11 @@ import { allLessons, lessonId, PASS_MARK, phases } from "@/content";
 import { QuizBadge, QuizTotals } from "@/features/account/components/quiz-badge";
 import { SignInPrompt } from "@/features/auth/components/sign-in-prompt";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Quizzes",
   description: "One short quiz for every week of the course. Pass it to complete the week.",
-  alternates: { canonical: "/quizzes" },
-};
+  path: "/quizzes",
+});
 
 export default function QuizzesPage() {
   return (

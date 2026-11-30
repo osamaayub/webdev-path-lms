@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/config/seo";
 import { Badge, PageBar } from "@/components/page-parts";
 import { allLessons, course } from "@/content";
 import { introVideo } from "@/content/videos";
 import { CourseProgress } from "@/features/progress/components/course-progress";
 import { routeLines } from "@/features/route/to-lines";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "My course",
   description: "Your 24-week full-stack course: modules, progress and your next lesson.",
-  alternates: { canonical: "/learn" },
-};
+  path: "/learn",
+});
 
 export default function LearnPage() {
   return (

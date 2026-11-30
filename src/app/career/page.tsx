@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/config/seo";
 import { Badge, HeaderCard, PageBar, RowLink } from "@/components/page-parts";
 import { careerGuides, companies, interviewQuestions } from "@/content";
 import { GuideProgress } from "@/features/career/components/step-checklist";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Career hub",
   description: "Go from finished projects to paid work: an ATS-friendly resume, personal branding, a job search system, companies to apply to, Upwork freelancing and interview preparation.",
-  alternates: { canonical: "/career" },
-};
+  path: "/career",
+});
 
 export default function CareerPage() {
   return (

@@ -56,7 +56,17 @@ export function AccountMenu() {
           <p className="truncate px-3 py-2 text-[15px] text-muted">{v.name ?? "Signed in"}</p>
           <Link role="menuitem" href="/learn" onClick={() => setOpen(false)} className="block rounded-xl px-3 py-2 hover:bg-card-2">My progress</Link>
           {v.isAdmin && <Link role="menuitem" href="/admin" onClick={() => setOpen(false)} className="block rounded-xl px-3 py-2 hover:bg-card-2">Review submissions</Link>}
-          <form action={async () => { await signOutAction(); window.location.assign("/"); }}>
+          <form
+            action={async () => {
+              try {
+                await signOutAction();
+              } catch (err) {
+                // Sign-out failed (offline or server error): reload anyway so the page shows the real state.
+                console.error(err);
+              }
+              window.location.assign("/");
+            }}
+          >
             <button role="menuitem" type="submit" className="block w-full rounded-xl px-3 py-2 text-left hover:bg-card-2">Sign out</button>
           </form>
         </div>

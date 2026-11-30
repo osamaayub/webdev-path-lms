@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/config/seo";
 import { Icon } from "@/components/icons";
 import { Badge, HeaderCard, PageBar } from "@/components/page-parts";
 import { companies, type Company } from "@/content";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Companies and job boards",
   description: "Remote job boards, freelance platforms, Pakistan-based software companies and remote-first companies to add to your job search list.",
-  alternates: { canonical: "/career/companies" },
-};
+  path: "/career/companies",
+});
 
 const order: Company["kind"][] = ["Remote job board", "Freelance platform", "Pakistan product & software", "Remote-first company"];
 

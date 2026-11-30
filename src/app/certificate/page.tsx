@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/config/seo";
 import { HeaderCard, PageBar } from "@/components/page-parts";
 import { allLessons, course, lessonId, projects } from "@/content";
 import { Certificate } from "@/features/account/components/certificate";
 
-export const metadata: Metadata = { title: "Certificate", description: "Earn a certificate of completion by passing every week and getting all six projects approved.", robots: { index: false } };
+export const metadata: Metadata = pageMetadata({ title: "Certificate", description: "Earn a certificate of completion by passing every week and getting all six projects approved.", path: "/certificate", noindex: true });
 
 export default function CertificatePage() {
   return (

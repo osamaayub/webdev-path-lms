@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/config/seo";
 import Link from "next/link";
 import { site } from "@/config/site";
 import { DeleteAccount } from "@/features/auth/components/delete-account";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy and security",
   description: "What WebDev Path stores about you, who can see it, and how your account and data are protected.",
-  alternates: { canonical: "/security" },
-};
+  path: "/security",
+});
 
 const stored = [
   ["Your profile", "Name, email and avatar from GitHub or Google. We never see or store a password."],
