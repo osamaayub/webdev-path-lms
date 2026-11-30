@@ -35,7 +35,7 @@ export default function QuizzesPage() {
                   const id = lessonId({ phase: p, slug: l.slug });
                   return (
                     <li key={l.slug}>
-                      <Link href={`/learn/${p.slug}/${l.slug}#quiz`} className="flex flex-wrap items-center gap-3 py-3 hover:text-brand">
+                      <Link href={`/learn/${p.slug}/${l.slug}/quiz`} className="flex flex-wrap items-center gap-3 py-3 hover:text-brand">
                         <Icon name="quiz" size={18} className="text-muted" />
                         <span className="min-w-0 flex-1 font-medium">Week {l.week}: {l.title}</span>
                         <QuizBadge id={id} />

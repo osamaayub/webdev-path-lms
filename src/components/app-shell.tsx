@@ -78,6 +78,22 @@ export function AppShell({ children, footer }: { children: React.ReactNode; foot
     return <main id="main">{children}</main>;
   }
 
+  // The course player (a week or one of its lessons) uses the full width: its own course
+  // content column replaces the sidebar, which stays available from the menu button.
+  if (/^\/learn\/[^/]+\/[^/]+/.test(path)) {
+    return (
+      <>
+        <TopBar onMenu={() => setOpen((o) => !o)} menuOpen={open} alwaysShowMenu />
+        {open && (
+          <aside className="fixed inset-0 top-16 z-30 bg-paper/70 backdrop-blur-sm" onClick={(e) => e.target === e.currentTarget && setOpen(() => false)}>
+            <Sidebar path={path} />
+          </aside>
+        )}
+        <main id="main">{children}</main>
+      </>
+    );
+  }
+
   if (path === "/") {
     return (
       <>
@@ -104,12 +120,12 @@ export function AppShell({ children, footer }: { children: React.ReactNode; foot
   );
 }
 
-function TopBar({ onMenu, menuOpen }: { onMenu: (() => void) | null; menuOpen?: boolean }) {
+function TopBar({ onMenu, menuOpen, alwaysShowMenu }: { onMenu: (() => void) | null; menuOpen?: boolean; alwaysShowMenu?: boolean }) {
   return (
     <header className="sticky top-0 z-40 h-16 border-b border-rule bg-paper/85 backdrop-blur">
       <div className="mx-auto flex h-full max-w-[1440px] items-center gap-3 px-4 sm:px-6">
         {onMenu && (
-          <button type="button" onClick={onMenu} aria-expanded={menuOpen} aria-label={menuOpen ? "Close menu" : "Open menu"} className="grid h-10 w-10 place-items-center rounded-xl hover:bg-card-2 lg:hidden">
+          <button type="button" onClick={onMenu} aria-expanded={menuOpen} aria-label={menuOpen ? "Close menu" : "Open menu"} className={`grid h-10 w-10 place-items-center rounded-xl hover:bg-card-2 ${alwaysShowMenu ? "" : "lg:hidden"}`}>
             <Icon name={menuOpen ? "close" : "menu"} />
           </button>
         )}
