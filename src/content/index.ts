@@ -1,11 +1,14 @@
 import { phases } from "./phases";
+import { careerGuides, companies, getCareerGuide, interviewQuestions } from "./career";
+import { challenges, challengesFor, getChallenge } from "./challenges";
 import { practiceBuilds, practiceFor } from "./practice";
 import { projects } from "./projects";
 import { PASS_MARK, quizzes } from "./quizzes";
 import type { Lesson, Phase, Project, PublicQuizQuestion } from "./types";
 
-export type { Lesson, Phase, Project, Resource, Level, QuizQuestion, PublicQuizQuestion, Milestone, PracticeBuild } from "./types";
-export { phases, projects, quizzes, PASS_MARK, practiceBuilds, practiceFor };
+export type { CareerGuide, CareerStep, CareerTemplate, Company, InterviewQuestion } from "./career";
+export type { Lesson, Phase, Project, Resource, Level, QuizQuestion, PublicQuizQuestion, Milestone, PracticeBuild, CodeChallenge, ChallengeTest } from "./types";
+export { phases, projects, quizzes, PASS_MARK, practiceBuilds, practiceFor, challenges, challengesFor, getChallenge, careerGuides, companies, getCareerGuide, interviewQuestions };
 
 export const course = {
   title: "Full-Stack Web Development",

@@ -24,6 +24,11 @@ const paths = {
   lock: "M5 11h14v10H5Z M8 11V7a4 4 0 0 1 8 0v4",
   external: "M14 4h6v6 M20 4l-9 9 M19 14v6H4V5h6",
   expand: "M4 9V4h5 M20 9V4h-5 M4 15v5h5 M20 15v5h-5",
+  code: "M8 7l-5 5 5 5 M16 7l5 5-5 5 M14 4l-4 16",
+  briefcase: "M3 7h18v13H3Z M8 7V4h8v3 M3 12h18",
+  building: "M4 21V3h11v18 M15 9h5v12 M8 7h3 M8 11h3 M8 15h3 M2 21h20",
+  copy: "M9 9h11v11H9Z M5 15H4V4h11v1",
+  terminal: "M3 4h18v16H3Z M7 9l3 3-3 3 M12 15h5",
 } as const;
 
 export type IconName = keyof typeof paths;

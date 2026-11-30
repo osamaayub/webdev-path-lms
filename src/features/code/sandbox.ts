@@ -55,7 +55,9 @@ export type SandboxMessage =
   | { kind: "log"; line: LogLine };
 
 /** JSON that is safe inside a <script> element. */
-const scriptJson = (v: unknown) => JSON.stringify(v).replace(/</g, "\\u003c").replace(/ /g, "\\u2028").replace(/ /g, "\\u2029");
+const LS = String.fromCharCode(0x2028);
+const PS = String.fromCharCode(0x2029);
+const scriptJson = (v: unknown) => JSON.stringify(v).replace(/</g, "\\u003c").split(LS).join("\\u2028").split(PS).join("\\u2029");
 /** Stops learner code from closing the <script> element early. Inside JS, <\/script is the same text. */
 const safeScript = (code: string) => code.replace(/<\/(script)/gi, "<\\/$1");
 const safeStyle = (css: string) => css.replace(/<\/(style)/gi, "<\\/$1");
