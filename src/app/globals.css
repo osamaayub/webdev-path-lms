@@ -6,23 +6,26 @@
  */
 :root,
 :root[data-theme="dark"] {
-  --paper: oklch(0.14 0.02 260);
-  --card: oklch(0.18 0.025 262);
-  --card-2: oklch(0.22 0.03 262);
-  --sidebar: oklch(0.155 0.022 260);
-  --ink: oklch(0.96 0.01 255);
-  --muted: oklch(0.72 0.02 255);
-  --rule: oklch(0.29 0.03 262);
-  --brand: oklch(0.65 0.19 262);
-  --brand-2: oklch(0.6 0.22 290);
-  --brand-soft: oklch(0.3 0.08 265 / 0.55);
-  --ok: oklch(0.78 0.16 155);
+  /* Near-black navy with a bright sky-blue accent and glassy panels. */
+  --paper: oklch(0.12 0.03 275);
+  --card: oklch(0.165 0.03 272);
+  --card-2: oklch(0.205 0.032 270);
+  --sidebar: oklch(0.14 0.03 274);
+  --ink: oklch(0.97 0.008 250);
+  --muted: oklch(0.74 0.025 255);
+  --rule: oklch(1 0 0 / 0.1);
+  --brand: oklch(0.76 0.14 235);
+  --brand-2: oklch(0.62 0.2 270);
+  --brand-soft: oklch(0.76 0.14 235 / 0.14);
+  --cta-from: oklch(0.86 0.17 90);
+  --cta-to: oklch(0.82 0.13 60);
+  --ok: oklch(0.8 0.17 150);
   --ok-soft: oklch(0.32 0.07 155 / 0.45);
   --warn: oklch(0.84 0.14 85);
   --warn-soft: oklch(0.34 0.07 85 / 0.45);
   --bad: oklch(0.72 0.17 30);
   --bad-soft: oklch(0.33 0.08 30 / 0.45);
-  --shadow: 0 1px 0 oklch(1 0 0 / 0.04) inset, 0 20px 40px -24px oklch(0 0 0 / 0.6);
+  --shadow: 0 1px 0 oklch(1 0 0 / 0.05) inset, 0 24px 48px -28px oklch(0 0 0 / 0.75);
   color-scheme: dark;
 }
 
@@ -34,9 +37,11 @@
   --ink: oklch(0.24 0.04 262);
   --muted: oklch(0.5 0.03 258);
   --rule: oklch(0.9 0.014 258);
-  --brand: oklch(0.55 0.2 262);
-  --brand-2: oklch(0.52 0.22 290);
-  --brand-soft: oklch(0.93 0.04 265);
+  --brand: oklch(0.55 0.17 245);
+  --brand-2: oklch(0.52 0.21 275);
+  --brand-soft: oklch(0.94 0.035 245);
+  --cta-from: oklch(0.84 0.17 85);
+  --cta-to: oklch(0.78 0.15 55);
   --ok: oklch(0.48 0.13 155);
   --ok-soft: oklch(0.95 0.04 155);
   --warn: oklch(0.52 0.12 75);
@@ -60,6 +65,8 @@
   --color-brand: var(--brand);
   --color-brand-2: var(--brand-2);
   --color-brand-soft: var(--brand-soft);
+  --color-cta-from: var(--cta-from);
+  --color-cta-to: var(--cta-to);
   --color-ok: var(--ok);
   --color-ok-soft: var(--ok-soft);
   --color-warn: var(--warn);
@@ -126,6 +133,49 @@ body {
     border: 1px solid var(--rule);
     background: var(--card);
     box-shadow: var(--shadow);
+  }
+  /* Big marketing call to action: a warm yellow to orange pill with dark text. */
+  .btn-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.875rem;
+    padding: 0.85rem 1.5rem;
+    font-weight: 700;
+    color: oklch(0.2 0.03 60);
+    background: linear-gradient(90deg, var(--cta-from), var(--cta-to));
+    box-shadow: 0 12px 32px -14px var(--cta-to);
+    transition: filter 0.15s, transform 0.15s;
+  }
+  .btn-cta:hover {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+  }
+  /* Frosted card used on the home page. */
+  .glass {
+    border-radius: 1.25rem;
+    border: 1px solid var(--rule);
+    background: color-mix(in oklab, var(--card) 70%, transparent);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+  }
+  .text-gradient {
+    background: linear-gradient(90deg, var(--brand), var(--brand-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    background: color-mix(in oklab, var(--card) 60%, transparent);
+    padding: 0.35rem 0.85rem;
+    font-size: 0.875rem;
+    color: var(--muted);
   }
   .icon-tile {
     display: grid;

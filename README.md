@@ -2,7 +2,7 @@
 
 # WebDev Path
 
-**A free, open-source LMS that takes complete beginners from their first HTML tag to their first developer job in 24 weeks: modules, quizzes, graded assignments and progress tracking.**
+**A free, open-source LMS that takes complete beginners from their first HTML tag to their first developer job in 24 weeks: a course player with short video lessons, coding challenges, quizzes, graded projects and a career hub.**
 
 [![CI](https://github.com/osamaayub/webdev-path-lms/actions/workflows/ci.yml/badge.svg)](https://github.com/osamaayub/webdev-path-lms/actions/workflows/ci.yml)
 ![Next.js 16](https://img.shields.io/badge/Next.js-16-14213D)
@@ -12,55 +12,64 @@
 
 [Live demo](https://webdev-path-lms.vercel.app) · [Features](#features) · [Screenshots](#screenshots) · [Quick start](#quick-start) · [Architecture](#architecture) · [Roadmap](#roadmap)
 
-<img src="docs/screenshots/home.jpg" alt="WebDev Path home page: the course drawn as a six-line transit route with 24 weekly stops" width="900">
+<img src="docs/screenshots/home.jpg" alt="WebDev Path home page" width="900">
 
 </div>
 
 ## Why it exists
 
-Most beginners don't fail from lack of material. They fail because there's too much of it and no clear order. WebDev Path gives one route, one week at a time, with a real project at the end of every phase and a gate you must pass before moving on.
+Most beginners don't fail from lack of material. They fail because there's too much of it and no clear order. WebDev Path gives one route, one week at a time, with short lessons, hands-on practice and a real project at the end of every module.
 
 | | |
 | --- | --- |
-| **6 lines** | Foundations, JavaScript, React, TypeScript and Next.js, Backend and databases, AI and careers |
-| **24 weekly stops** | Each with objectives, a learn, practice and build plan, and curated free resources |
-| **6 portfolio projects** | Brief, user stories, requirements checklist, stretch goals and a submission form |
-| **Zero sign-up** | Progress is saved in the browser and synced across tabs |
+| **6 modules** | Foundations, JavaScript, React, TypeScript and Next.js, Backend and databases, AI and careers |
+| **24 weeks, 220 lessons** | Every week is a playlist: overview, 2 to 5 videos, reading, practice, coding challenges, a build task and a quiz |
+| **81 videos** | From the [@osamaayubdev](https://www.youtube.com/@osamaayubdev) channel plus credited free lessons from well-known teachers |
+| **19 coding challenges** | Auto-checked in the browser, from FizzBuzz to debounce and interview questions |
+| **6 portfolio projects** | Build plan, requirements checklist, submission and a grade with written feedback |
+| **Career hub** | Resume, personal branding, job search, companies, Upwork and interview prep |
 
 ## Live demo
 
-**[webdev-path-lms.vercel.app](https://webdev-path-lms.vercel.app)**, deployed on Vercel with a Neon Postgres database. Sign in with GitHub to save progress, take the quizzes and submit projects. Every push to `main` redeploys automatically.
+**[webdev-path-lms.vercel.app](https://webdev-path-lms.vercel.app)**, deployed on Vercel with a Neon Postgres database. Sign in with GitHub, Google or email to save progress, take the quizzes and submit projects. Every push to `main` redeploys automatically.
 
 ## Features
 
-**For learners**
+**Course player**
+- **Short lessons:** every week is split into lessons, each with its own page: Overview, one lesson per video, Key concepts and reading, Hands-on practice, one lesson per coding challenge, Build it and the Weekly quiz.
+- **Course content sidebar:** every module, week and lesson with icons, durations, ticks and overall progress. The current week is open and the current lesson stays in view. On phones it folds into a drawer.
+- **Complete and continue:** mark a lesson done and go to the next one. Quiz and challenge lessons tick themselves when passed or solved.
+- **2 to 5 videos every week (81 in total):** WebDev Path videos first, then free lessons from Web Dev Simplified, Kevin Powell, Fireship, Traversy Media, Codevolution, Net Ninja, Vercel, Academind and others, credited under every video. Each was checked as public and embeddable. Loaded from youtube-nocookie only when you press play. Bunny Stream is supported for self-hosted recordings.
+- **Weekly quizzes:** 120 questions, 5 per week, graded on the server. Score 4 of 5 to complete the week. Wrong answers come back with an explanation.
+- **Route map:** the whole course drawn as a transit line. Each week fills with colour when you pass it.
+
+**Practice**
+- **Coding challenges:** 19 JavaScript challenges tied to the weeks they practise. Write code in the browser and press Run; automatic tests check it in a sandboxed iframe. Hints unlock one at a time and the solution unlocks after your first run.
+- **Playground:** HTML, CSS and JavaScript editors with a live preview, a console, 6 starter templates and a download as index.html.
+- **6 graded projects:** tick the requirements, submit your GitHub repo and live link, and get a grade out of 100 with written feedback. Resubmit after "changes requested". 12 quick practice builds warm you up.
+
+**Career**
+- **Career hub:** guides for an ATS-friendly resume, personal branding (GitHub, LinkedIn, portfolio), a job search system, Upwork freelancing and interview preparation. Checklists save as you tick, and templates (proposals, referral messages, a profile README) copy in one click.
+- **Interview bank:** 30 questions with answers across HTML and CSS, JavaScript, React, Next.js and backend, and behavioural rounds.
+- **Companies:** job boards, freelance platforms, Pakistan-based software companies and remote-first companies.
+- **Certificate:** printable once all 24 quizzes are passed and all 6 projects are approved.
+
+**Accounts and design**
 - **Sign up and sign in** with email and password, Google or GitHub. Passwords are hashed with scrypt and sign-ins are rate limited. Progress follows you to any device.
-- **Route map:** the whole course drawn as a transit line. Each week is a stop that fills with the line's colour when you pass it.
-- **24 weekly modules:** objectives, then three steps (learn, practice, build) and hand-picked free resources.
-- **120 quiz questions:** a 5-question quiz closes every week. Score 4 of 5 to complete it. Wrong answers come back with an explanation; best score and attempts are kept.
-- **6 graded assignments:** tick the requirements, submit your GitHub repo and live link, and get a grade out of 100 with written feedback. Resubmit after "changes requested".
-- **Learning portal layout:** a top bar, a sidebar with Learn, Build & Showcase and Account groups, a breadcrumb strip on every page, and module rows with progress and a "View module" button.
-- **Course player:** every week is split into short lessons (overview, video, reading, practice, coding challenges, build, quiz), each with its own page. A "Course content" sidebar lists every module, week and lesson with ticks and durations, and "Complete and continue" moves to the next lesson. Lesson ticks are saved in the browser; the quiz and challenges tick themselves.
-- **2 to 5 videos every week (83 in total):** lessons from the [@osamaayubdev](https://www.youtube.com/@osamaayubdev) channel, plus credited free lessons from Academind, Kevin Powell, Fireship, Web Dev Simplified, Traversy Media, Codevolution, Net Ninja, Vercel and others. Each video is its own lesson in the course player. Loaded from youtube-nocookie only when you press play, with a Fullscreen button. Bunny Stream is supported for self-hosted recordings.
-- **Coding challenges:** 19 JavaScript challenges tied to the weeks they practise, from if/else and FizzBuzz to debounce, a todo reducer, XSS escaping and interview classics. Write code in the browser, press Run and automatic tests check it in a sandboxed iframe. Hints unlock one at a time and the solution unlocks after your first run.
-- **Code playground:** HTML, CSS and JavaScript editors with a live preview, a console, 6 starter templates and a download as index.html. Saved in the browser.
-- **Career hub:** step-by-step guides for an ATS-friendly resume, personal branding (GitHub, LinkedIn, portfolio), a job search system, Upwork freelancing and interview preparation. Each has checklists that save as you tick, copy-ready templates (proposals, referral messages, a profile README) and a 30-question interview bank. Plus a list of job boards, freelance platforms and companies to apply to.
-- **Quizzes page** with your best score per week, **My submissions** with grades and feedback, and a printable **certificate** once all 24 weeks and all 6 projects are done.
-- **Dark and light theme**, dark by default, with no flash on load.
-- **My course:** resume button, overall and per-module progress.
-- **Privacy page and self-service account deletion** (removes every record).
+- **Design:** a near-black navy theme with a sky-blue accent, frosted cards and warm yellow-to-orange calls to action. Light theme one click away, with no flash on load.
+- **My course, Quizzes, My submissions and Video lessons** pages, plus a privacy page and self-service account deletion.
 
 **For reviewers (admins)**
 - **Review dashboard at `/admin`:** stats (learners, in review, approved, weeks completed, quiz attempts), filter by status, oldest first, approve or request changes with a grade and feedback.
 - Admins are an email allowlist (`ADMIN_EMAILS`); everyone else gets a 404.
 
 **Engineering**
-- **Next.js 16 App Router** with Partial Prerendering: all course pages are static HTML on the CDN. Personal data loads from one private `/api/me` call.
+- **Next.js 16 App Router** with Partial Prerendering: all course pages (320 of them) are static HTML on the CDN. Personal data loads from one private `/api/me` call.
 - **Neon Postgres + Drizzle ORM** with SQL migrations applied on every deploy. node-postgres pool attached to Vercel Fluid compute, as Neon recommends.
 - **Auth.js v5** (GitHub, Google) with the Drizzle adapter and signed JWT session cookies.
 - **Server Actions** for every write: authenticate, validate with Zod against the course content, rate-limit, then touch only the caller's rows.
-- **Security:** strict CSP, HSTS, no framing, server-graded quizzes, allowlisted admins, open-redirect-safe sign-in, structured logs without secrets. See [SECURITY.md](SECURITY.md).
-- **Tests:** 30 Vitest tests, including server actions against a real Postgres (PGlite) with migrations, plus a Playwright end-to-end run of the full learner and reviewer flow.
+- **Security:** strict CSP, HSTS, no framing, server-graded quizzes, sandboxed code runner (opaque-origin iframe, no eval), allowlisted admins, open-redirect-safe sign-in, structured logs without secrets. See [SECURITY.md](SECURITY.md).
+- **Tests:** 54 Vitest tests, including server actions against a real Postgres (PGlite) with migrations, every challenge solution run against its tests, and the lesson structure; plus a Playwright end-to-end run of the learner and reviewer flow.
 - **SEO and accessibility:** metadata, sitemap, Open Graph image, real 404s, landmarks, labelled forms, keyboard support, reduced motion.
 
 ## Screenshots
@@ -203,6 +212,8 @@ All content lives in `src/content`:
 - [x] Career hub: resume, branding, job search, Upwork, interview prep
 - [ ] Sync solved challenges and career checklists to the account
 - [x] Video lessons embedded from [YouTube](https://www.youtube.com/@osamaayubdev)
+- [x] Course player with short lessons and 2 to 5 videos per week
+- [ ] Record WebDev Path videos for every lesson
 - [x] Certificate when all 24 weeks are passed and all six projects are approved
 - [x] Dark and light theme
 

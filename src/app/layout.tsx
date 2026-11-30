@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: site.title, description: site.description },
 };
 
-export const viewport: Viewport = { themeColor: "#0d1220", colorScheme: "dark light", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#06071a", colorScheme: "dark light", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -29,7 +29,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Script id="theme" strategy="beforeInteractive">{themeScript}</Script>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: courseJsonLdHtml }} />
       </head>
-      <body className="min-h-screen bg-card-2 font-sans text-[16px] leading-relaxed text-ink antialiased">
+      <body className="min-h-screen bg-paper font-sans text-[16px] leading-relaxed text-ink antialiased">
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-card focus:px-4 focus:py-2">
           Skip to content
         </a>
