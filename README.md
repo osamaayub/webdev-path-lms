@@ -225,7 +225,7 @@ Issues and pull requests are welcome. Please run `npm run check` before opening 
 
 ## Author
 
-Built by **[Osama Ayub](https://osama-ayubpersonal.vercel.app/)**, full-stack developer (React, Next.js, Node.js, AI integration).
+Built by **[Osama Ayub](https://osamaayubdev.vercel.app/)**, full-stack developer (React, Next.js, Node.js, AI integration).
 Need a web app, dashboard or AI feature? [Hire me on Upwork](https://www.upwork.com/freelancers/~01c0c3cf471b66a427).
 
 ## License
