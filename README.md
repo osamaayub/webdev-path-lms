@@ -10,7 +10,7 @@
 ![Lighthouse](https://img.shields.io/badge/Lighthouse-95%2B%20%C2%B7%20100%20a11y%20%C2%B7%20100%20SEO-0F9D58)
 ![License: MIT](https://img.shields.io/badge/license-MIT-E9A800)
 
-[Live demo](https://webdev-path-lms.vercel.app) · [Features](#features) · [Screenshots](#screenshots) · [Quick start](#quick-start) · [Architecture](#architecture) · [Roadmap](#roadmap)
+[Live demo](https://webdev-path-lms.vercel.app) · [**Watch the build on YouTube**](https://youtu.be/tfDM6Cksqus) · [Features](#features) · [Screenshots](#screenshots) · [Quick start](#quick-start) · [Architecture](#architecture) · [Roadmap](#roadmap)
 
 <img src="docs/screenshots/home.jpg" alt="WebDev Path home page" width="900">
 
