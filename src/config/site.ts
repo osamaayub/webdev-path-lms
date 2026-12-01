@@ -10,7 +10,7 @@ export const site = {
   description:
     "A free, project-based course from zero to job-ready full-stack developer: HTML, CSS, JavaScript, React, Next.js, Node.js, databases and AI, with 6 portfolio projects.",
   url: siteUrl(),
-  author: { name: "Osama Ayub", url: "https://osama-ayubpersonal.vercel.app/" },
+  author: { name: "Osama Ayub", url: "https://osamaayubdev.vercel.app/" },
   repo: "https://github.com/osamaayub/webdev-path-lms",
   youtube: "https://www.youtube.com/@osamaayubdev",
 };
